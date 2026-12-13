@@ -55,6 +55,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-brand-200);
+  animation: heroIn 0.7s var(--ease-out-expo) 0.05s both;
 }
 
 .eyebrowDot {
@@ -72,6 +73,7 @@
   letter-spacing: -0.025em;
   color: #fff;
   text-wrap: balance;
+  animation: heroIn 0.8s var(--ease-out-expo) 0.12s both;
 }
 
 .titleAccent {
@@ -84,6 +86,7 @@
   font-size: clamp(1rem, 1.6vw, 1.1rem);
   line-height: 1.7;
   color: var(--color-ink-300);
+  animation: heroIn 0.8s var(--ease-out-expo) 0.22s both;
 }
 
 .actions {
@@ -91,6 +94,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  animation: heroIn 0.8s var(--ease-out-expo) 0.32s both;
 }
 
 .trust {
@@ -100,6 +104,7 @@
   gap: var(--space-3) var(--space-6);
   font-size: var(--text-small);
   color: var(--color-ink-300);
+  animation: heroIn 0.8s var(--ease-out-expo) 0.42s both;
 }
 
 .trust li {
@@ -116,6 +121,7 @@
 
 .visual {
   position: relative;
+  animation: heroIn 1s var(--ease-out-expo) 0.35s both;
 }
 
 .visualCard {
@@ -128,6 +134,7 @@
     radial-gradient(120% 100% at 80% 0%, rgb(37 99 235 / 0.22), transparent 60%),
     linear-gradient(160deg, rgb(15 23 42 / 0.9), rgb(2 6 23 / 0.7));
   box-shadow: var(--shadow-lg);
+  animation: float 9s ease-in-out 1.6s infinite;
 }
 
 .diagram {
@@ -153,6 +160,24 @@
   }
 }
 
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 @media (min-width: 1024px) {
   .inner {
     grid-template-columns: 1.05fr 0.95fr;
@@ -166,6 +191,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .flow {
+    animation: none;
+  }
+
+  .eyebrow,
+  .title,
+  .subtitle,
+  .actions,
+  .trust,
+  .visual,
+  .visualCard {
     animation: none;
   }
 }

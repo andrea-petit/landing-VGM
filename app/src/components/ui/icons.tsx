@@ -59,6 +59,16 @@ export function CheckIcon(props: IconProps) {
   );
 }
 
+export function AlertIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7.5v5" />
+      <path d="M12 16.2v.3" />
+    </svg>
+  );
+}
+
 export function LinkedinIcon(props: IconProps) {
   return (
     <svg {...base(props)} strokeWidth={0} fill="currentColor">

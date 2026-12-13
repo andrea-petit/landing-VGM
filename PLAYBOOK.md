@@ -646,69 +646,51 @@ export const motionTokens = {
 ### 11.2 Esquema de validación (zod, compartido cliente/servidor)
 
 ```ts
-import { z } from "zod";
-
-export const contactSchema = z.object({
-  nombre: z.string().trim().min(2, "Ingresa tu nombre").max(80),
-  email: z.string().trim().email("Correo inválido"),
-  empresa: z.string().trim().max(100).optional(),
-  servicio: z.enum(["hvac", "pci", "gas", "piping", "otro"]),
-  mensaje: z.string().trim().min(20, "Cuéntanos un poco más").max(1200),
-  consentimiento: z.boolean().refine((v) => v === true, {
-    message: "Debes aceptar la política de privacidad",
-  }),
-  website: z.string().optional(), // honeypot
-});
-
-export type ContactInput = z.infer<typeof contactSchema>;
+// app/src/lib/contactSchema.ts — mismo esquema en cliente y servidor
+export function createContactSchema(messages: ContactMessages) {
+  return z.object({
+    nombre: z.string().trim().min(2, messages.name).max(80, messages.name),
+    email: z.string().trim().min(1, messages.email).email(messages.email).max(160),
+    empresa: z.string().trim().max(100).optional(),
+    servicio: z.string().refine((v) => serviceValues.includes(v as ContactService)),
+    mensaje: z.string().trim().min(20, messages.message).max(1200),
+    consentimiento: z.boolean().refine((v) => v === true, { message: messages.consent }),
+    website: z.string().optional(), // honeypot
+  });
+}
 ```
 
-> **Estado actual (Fase 2):** la UI y la validación cliente ya usan este esquema
-> (`src/lib/validation.ts`). El envío es **provisional vía `mailto:`** con el mensaje
-> prellenado; en Fase 4 se reemplaza por `POST /api/contact` sin cambiar los campos.
+> **Estado actual (Fase 4, completada):** cliente y servidor comparten
+> `createContactSchema()` (`app/src/lib/contactSchema.ts`); el cliente pasa los mensajes
+> del diccionario i18n y el servidor mensajes genéricos. El envío real es
+> `POST /api/contact` con estados de éxito y error diferenciados.
 
 ### 11.3 Flujo de envío
 
 ```
 Usuario → validación cliente (RHF+zod) → POST /api/contact
-        → Turnstile + honeypot + rate limit
+        → rate limit por IP + honeypot + Turnstile
         → validación servidor (mismo schema)
-        → Resend (email a Viktor) + auto-respuesta al cliente
-        → 200 { ok: true } | 4xx { error } | 5xx { error }
+        → Resend (correo a Viktor, reply-to del remitente)
+        → 200 { ok: true } | 4xx/5xx { ok: false, code }
 ```
 
 ### 11.4 Función serverless (esqueleto)
 
-```ts
-// api/contact.ts
-import { contactSchema } from "../src/lib/validation";
+### 11.4 Función serverless (implementación)
 
-export default async function handler(req: Request) {
-  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+`app/api/contact.ts` exporta un handler Node (`IncomingMessage`/`ServerResponse`) que:
 
-  const body = await req.json().catch(() => null);
-  const parsed = contactSchema.safeParse(body);
-  if (!parsed.success) return json({ error: "Datos inválidos" }, 422);
+1. Rechaza métodos distintos de `POST` (`405`).
+2. Aplica rate limit en memoria (5 envíos / 10 min por IP).
+3. Lee y valida el cuerpo con `createContactSchema()` (`400` + `fields`).
+4. Descarta el honeypot `website` respondiendo `200` sin enviar.
+5. Verifica Turnstile con `siteverify` (`403`). Sin secreto falla cerrado en producción.
+6. Envía el correo con Resend vía `fetch`, con `reply_to` del remitente (`502` si falla).
+7. Responde `200 { ok: true }` o `{ ok: false, code }` según el caso.
 
-  if (parsed.data.empresa_web) return json({ ok: true }, 200); // honeypot: fingir éxito
-
-  const captcha = await verifyTurnstile(body.turnstileToken, req);
-  if (!captcha) return json({ error: "Verificación fallida" }, 403);
-
-  await rateLimit(req); // por IP, p. ej. 5 envíos / 10 min
-
-  await resend.emails.send({
-    from: "web@vgm-engineering.com",
-    to: process.env.CONTACT_TO!,
-    replyTo: parsed.data.email,
-    subject: `Nueva solicitud — ${parsed.data.servicio}`,
-    text: renderPlain(parsed.data),
-    html: renderHtml(parsed.data),
-  });
-
-  return json({ ok: true }, 200);
-}
-```
+En `npm run dev`, `vite.config.ts` monta el mismo handler como middleware de
+`/api/contact`, de modo que el formulario funciona sin desplegar.
 
 ### 11.5 Requisitos de UX y accesibilidad
 
@@ -730,7 +712,8 @@ export default async function handler(req: Request) {
 
 ### 11.7 Privacidad
 
-- Checkbox de consentimiento explícito con enlace a `/privacidad`.
+- Checkbox de consentimiento explícito con enlace a la política (diálogo accesible en
+  el footer y junto al formulario; ruta propia `/privacidad` prevista para Fase 5).
 - Aviso de finalidad: "Usaremos tus datos solo para responder tu solicitud".
 - Retención: 12 meses, luego eliminación.
 - Derechos: acceso, rectificación, cancelación y oposición (Ley 21.719).
@@ -738,7 +721,7 @@ export default async function handler(req: Request) {
 
 ### 11.8 Criterios de aceptación
 
-- Envío exitoso llega a Viktor en < 30 s y al cliente en < 1 min.
+- Envío exitoso llega a Viktor en < 30 s (sin auto-respuesta al remitente).
 - 0 envíos duplicados por doble clic.
 - Funciona con JS de terceros bloqueado salvo el captcha (o fallback).
 - Formulario usable con teclado y lector de pantalla.
@@ -751,7 +734,7 @@ export default async function handler(req: Request) {
 - **Idioma por defecto:** `es-CL` (`<html lang="es-CL">`).
 - **Inglés obligatorio** (segundo idioma completo), para clientes corporativos e
   internacionales. Ambas versiones se publican y se mantienen.
-- Textos en `src/content/i18n/*.json`; nada hardcodeado en JSX.
+- Textos en `src/content/i18n/es.ts` y `en.ts` (diccionarios tipados); nada hardcodeado en JSX.
 - Fechas: `Intl.DateTimeFormat("es-CL")`; moneda CLP con `Intl.NumberFormat`.
 - No traducir nombres de normas (NFPA, ASHRAE).
 - Persistir idioma en `localStorage` y respetar `Accept-Language` en el primer render
@@ -1061,23 +1044,28 @@ explícitos, `loading="lazy"` salvo si aparece above-the-fold, y `srcset` con 1�
   con entregables, Sobre mí (foto, UNEFM/UNAB, idiomas, LinkedIn), FAQ en acordeón
   accesible y Contacto.
 - Formulario validado con `react-hook-form` + `zod` (nombre, correo, empresa, servicio,
-  mensaje, consentimiento y honeypot). Envío provisional por `mailto:`; Fase 4 lo
-  reemplaza por `/api/contact`.
+  mensaje, consentimiento y honeypot). Envío provisional por `mailto:` en esta fase;
+  la Fase 4 ya lo reemplazó por `POST /api/contact`.
 - **Sin** casos de estudio, métricas, honorarios, comuna base ni listado de comunas.
 - QA automatizado con Playwright: idioma, preselección de servicio, validaciones,
   envío, acordeón y drawer móvil sin errores de consola.
 
-### Fase 3 — Movimiento y marca (1 semana)
+### Fase 3 — Movimiento y marca (1 semana) — **completada**
 
-- Animación del hero y revelados.
-- Rediseño de logo y assets.
-- Microinteracciones y pulido.
+- Entrada escalonada del hero y flotación sutil del diagrama, solo `transform`/`opacity`.
+- Revelados por sección con `IntersectionObserver` y fallback visible sin JS.
+- Microinteracciones: subrayado animado del menú, elevación de tarjetas y estados de foco.
+- Todo respeta `prefers-reduced-motion`; logo y assets ya rediseñados en Fase 1.
 
-### Fase 4 — Formulario y backend (3–4 días)
+### Fase 4 — Formulario y backend (3–4 días) — **completada**
 
-- `/api/contact`, Resend, Turnstile, rate limit.
-- Emails, estados, pruebas e2e.
-- Privacidad y consentimiento.
+- `POST /api/contact` como función serverless de Vercel (`app/api/contact.ts`).
+- Esquema zod compartido cliente/servidor, honeypot y rate limit por IP.
+- Cloudflare Turnstile (widget + verificación server-side) y Resend para el correo.
+- Estados de envío (enviando, éxito, captcha, límite, entrega, red, validación) con
+  salida directa por correo y sin `mailto:` como flujo principal.
+- Política de privacidad bilingüe en diálogo accesible (Ley 21.719) y consentimiento.
+- Cabeceras de seguridad y CSP en `vercel.json`.
 
 ### Fase 5 — SEO, rendimiento y QA (1 semana)
 
@@ -1168,14 +1156,15 @@ Flujo recomendado:
 
 ```bash
 # .env.example
-CONTACT_TO=viktorgmc@gmail.com
 RESEND_API_KEY=
-TURNSTILE_SITE_KEY=
-TURNSTILE_SECRET=
-UPSTASH_REDIS_REST_URL=
-UPSTASH_REDIS_REST_TOKEN=
-PUBLIC_SITE_URL=https://vgm-engineering.com
+CONTACT_TO_EMAIL=viktorgmc@gmail.com
+CONTACT_FROM_EMAIL="VGM Web <web@vgm-engineering.com>"
+TURNSTILE_SECRET_KEY=
+VITE_TURNSTILE_SITE_KEY=
 ```
+
+> En local, sin claves, el API simula el envío y omite Turnstile. En producción las
+> claves son obligatorias y el handler falla cerrado si faltan.
 
 ### B. Contrato del endpoint
 
@@ -1184,11 +1173,16 @@ POST /api/contact
 Content-Type: application/json
 
 200 { "ok": true }
-422 { "error": "Datos inválidos", "fields": { "email": "Correo inválido" } }
-403 { "error": "Verificación fallida" }
-429 { "error": "Demasiadas solicitudes" }
-500 { "error": "Error interno" }
+400 { "ok": false, "code": "invalid", "fields": { "email": "..." } }
+403 { "ok": false, "code": "captcha" }
+405 { "ok": false, "code": "method" }
+429 { "ok": false, "code": "rate" }
+502 { "ok": false, "code": "delivery" }
+500 { "ok": false, "code": "server" }
 ```
+
+El cliente envía además `locale` (`es` | `en`) y `turnstileToken`. El honeypot `website`
+debe llegar vacío; si trae contenido se responde `200` sin enviar correo.
 
 ### C. Estructura de experiencia (anonimizada)
 

@@ -6,7 +6,11 @@ import { mailto, site } from '@/content/site';
 import { useI18n } from '@/i18n/useI18n';
 import styles from './Footer.module.css';
 
-export function Footer() {
+type FooterProps = {
+  onOpenPrivacy: () => void;
+};
+
+export function Footer({ onOpenPrivacy }: FooterProps) {
   const { t } = useI18n();
   const year = new Date().getFullYear();
 
@@ -56,7 +60,13 @@ export function Footer() {
           <p>
             © {year} {site.name}. {t.footer.rights}
           </p>
-          <p>{site.domain}</p>
+          <div className={styles.legal}>
+            <button type="button" className={styles.legalLink} onClick={onOpenPrivacy}>
+              {t.footer.privacy}
+            </button>
+            <span aria-hidden="true">·</span>
+            <p>{site.domain}</p>
+          </div>
         </div>
       </Container>
     </footer>

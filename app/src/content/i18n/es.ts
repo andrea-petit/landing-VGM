@@ -125,12 +125,24 @@ export const es = {
     message: 'Mensaje',
     messagePlaceholder: 'Cuéntame del proyecto: ubicación, uso, superficie y plazos.',
     consent: 'Acepto que mis datos se usen para responder esta solicitud.',
+    privacyLink: 'Ver política de privacidad',
     submit: 'Enviar solicitud',
     privacyNote:
       'Tus datos se usan solo para responder este contacto. No se comparten con terceros.',
-    successTitle: 'Solicitud lista para enviar',
-    successBody:
-      'Se abrió tu cliente de correo con el mensaje preparado. Si no se abrió, escríbeme directamente a viktorgmc@gmail.com.',
+    status: {
+      sending: 'Enviando…',
+      successTitle: 'Solicitud enviada',
+      successBody:
+        'Gracias. Recibí tu mensaje y te responderé en menos de 24 horas hábiles.',
+      errorTitle: 'No se pudo enviar',
+      captcha: 'Completa la verificación de seguridad e inténtalo de nuevo.',
+      rate: 'Recibí varios envíos desde tu conexión. Espera unos minutos o escríbeme por correo.',
+      delivery:
+        'Hubo un problema al entregar el mensaje. Inténtalo de nuevo o escríbeme por correo.',
+      network: 'No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.',
+      invalid: 'Revisa los campos marcados e inténtalo de nuevo.',
+      direct: 'También puedes escribirme a',
+    },
     errors: {
       name: 'Ingresa tu nombre (2 a 80 caracteres).',
       email: 'Ingresa un correo válido.',
@@ -139,12 +151,6 @@ export const es = {
       message: 'Cuéntame un poco más (mínimo 20 caracteres).',
       consent: 'Necesitamos tu consentimiento para responder.',
     },
-    mailSubject: 'Solicitud de cotización',
-    mailName: 'Nombre',
-    mailEmail: 'Correo',
-    mailCompany: 'Empresa',
-    mailService: 'Servicio',
-    mailMessage: 'Mensaje',
   },
   contact: {
     asideTitle: 'Contacto directo',
@@ -164,5 +170,46 @@ export const es = {
     privacy: 'Privacidad',
     terms: 'Términos',
     rights: 'Todos los derechos reservados.',
+  },
+  privacy: {
+    title: 'Política de privacidad',
+    close: 'Cerrar',
+    updated: 'Última actualización: diciembre de 2026',
+    intro:
+      'Esta política explica qué datos se recopilan en este sitio y cómo se usan. El responsable es Viktor Miquilena, de VGM Engineering & Consulting, con contacto en viktorgmc@gmail.com.',
+    sections: [
+      {
+        heading: 'Datos que se recopilan',
+        body: 'A través del formulario se recopilan nombre, correo, empresa (opcional), servicio de interés, mensaje y la aceptación del consentimiento. También se registran datos técnicos mínimos, como la dirección IP y la fecha del envío, para prevenir abuso y proteger el servicio.',
+      },
+      {
+        heading: 'Para qué se usan',
+        body: 'Solo para responder la solicitud, preparar una propuesta y mantener la comunicación necesaria sobre el proyecto. No se usan para enviar publicidad ni se venden a terceros.',
+      },
+      {
+        heading: 'Base legal',
+        body: 'El tratamiento se basa en el consentimiento que otorgas al enviar el formulario, conforme a la Ley 21.719 de protección de datos personales de Chile, y en el interés legítimo de mantener la seguridad del sitio.',
+      },
+      {
+        heading: 'Conservación',
+        body: 'Los datos se conservan mientras dure la conversación y, después, hasta 12 meses para respaldo de la relación profesional. Luego se eliminan o anonimizan.',
+      },
+      {
+        heading: 'Destinatarios',
+        body: 'Para operar el sitio se usan proveedores de infraestructura (Vercel), envío de correo (Resend) y verificación antiabuso (Cloudflare Turnstile). Estos proveedores procesan los datos solo para prestar el servicio.',
+      },
+      {
+        heading: 'Derechos',
+        body: 'Puedes solicitar acceso, rectificación, cancelación, oposición o portabilidad de tus datos escribiendo a viktorgmc@gmail.com. Responderé en los plazos que exige la ley.',
+      },
+      {
+        heading: 'Cookies y almacenamiento local',
+        body: 'El sitio no usa cookies de publicidad. Guarda tu preferencia de idioma en el almacenamiento local del navegador. Turnstile puede usar cookies técnicas necesarias para distinguir personas de bots.',
+      },
+      {
+        heading: 'Cambios',
+        body: 'Si esta política cambia, la versión actualizada se publicará en este mismo apartado con su fecha de actualización.',
+      },
+    ],
   },
 };

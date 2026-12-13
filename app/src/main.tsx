@@ -11,6 +11,9 @@ if (!root) {
   throw new Error('No se encontró el elemento #root');
 }
 
+// Marca que hay JS: los revelados solo se ocultan si el observer puede actuar.
+document.documentElement.classList.add('js');
+
 createRoot(root).render(
   <StrictMode>
     <I18nProvider>

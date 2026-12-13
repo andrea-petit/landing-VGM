@@ -64,7 +64,7 @@
   color: #fff;
 }
 
-.navLink[aria-current='location']::after {
+.navLink::after {
   content: '';
   position: absolute;
   left: 0.7rem;
@@ -73,6 +73,14 @@
   height: 2px;
   border-radius: 2px;
   background: var(--color-brand-400);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.navLink:hover::after,
+.navLink[aria-current='location']::after {
+  transform: scaleX(1);
 }
 
 .solid .navLink {
@@ -298,5 +306,9 @@
   .overlay,
   .panel {
     animation: none;
+  }
+
+  .navLink::after {
+    transition: none;
   }
 }

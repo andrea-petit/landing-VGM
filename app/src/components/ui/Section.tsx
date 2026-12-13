@@ -36,14 +36,18 @@ export function Section({
       aria-labelledby={headingId}
     >
       <Container>
-        <header className={styles.header}>
+        <header className={styles.header} data-reveal>
           <p className={styles.eyebrow}>{eyebrow}</p>
           <h2 id={headingId} className={styles.title}>
             {title}
           </h2>
           {description ? <p className={styles.description}>{description}</p> : null}
         </header>
-        {children ? <div className={styles.content}>{children}</div> : null}
+        {children ? (
+          <div className={styles.content} data-reveal>
+            {children}
+          </div>
+        ) : null}
       </Container>
     </section>
   );

@@ -1,0 +1,149 @@
+.dialog {
+  width: min(44rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-800);
+  overflow: visible;
+}
+
+.dialog::backdrop {
+  background: rgb(2 6 23 / 0.62);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-height: min(86vh, 54rem);
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 1px solid var(--color-ink-200);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  overscroll-behavior: contain;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brand-700);
+}
+
+.title {
+  margin-top: var(--space-2);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.updated {
+  margin-top: 0.35rem;
+  font-size: var(--text-micro);
+  color: var(--color-ink-500);
+}
+
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-ink-200);
+  border-radius: var(--radius-md);
+  background: var(--color-ink-50);
+  color: var(--color-ink-700);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.close:hover {
+  background: var(--color-ink-100);
+  border-color: var(--color-ink-300);
+  color: var(--color-ink-900);
+}
+
+.close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.intro {
+  color: var(--color-ink-600);
+  font-size: var(--text-small);
+  line-height: 1.7;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sections h3 {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-ink-900);
+}
+
+.sections p {
+  margin-top: 0.35rem;
+  color: var(--color-ink-600);
+  font-size: var(--text-small);
+  line-height: 1.7;
+}
+
+.dialog[open] {
+  animation: dialogIn var(--dur-base) var(--ease-out-expo);
+}
+
+.dialog[open]::backdrop {
+  animation: backdropIn var(--dur-base) var(--ease-standard);
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open],
+  .dialog[open]::backdrop {
+    animation: none;
+  }
+}

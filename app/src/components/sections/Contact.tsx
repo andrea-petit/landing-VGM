@@ -5,7 +5,9 @@ import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
 import { fieldControl } from '@/components/ui/fieldStyles';
 import { Section } from '@/components/ui/Section';
+import { Turnstile } from '@/components/ui/Turnstile';
 import {
+  AlertIcon,
   CheckIcon,
   ClockIcon,
   LinkedinIcon,
@@ -17,14 +19,18 @@ import { mailto, site } from '@/content/site';
 import { useI18n } from '@/i18n/useI18n';
 import {
   createContactSchema,
+  serviceValues,
   type ContactFormValues,
-  type ContactService,
 } from '@/lib/validation';
 import styles from './Contact.module.css';
 
 type ContactProps = {
   serviceRequest: ServiceRequest | null;
+  onOpenPrivacy: () => void;
 };
+
+type Status = 'idle' | 'submitting' | 'success' | 'error';
+type ErrorCode = 'captcha' | 'rate' | 'delivery' | 'network' | 'invalid';
 
 const emptyValues: ContactFormValues = {
   nombre: '',
@@ -36,9 +42,14 @@ const emptyValues: ContactFormValues = {
   website: '',
 };
 
-export function Contact({ serviceRequest }: ContactProps) {
+const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
+
+export function Contact({ serviceRequest, onOpenPrivacy }: ContactProps) {
   const { t, lang } = useI18n();
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
+  const [errorCode, setErrorCode] = useState<ErrorCode | null>(null);
+  const [token, setToken] = useState('');
+  const [resetKey, setResetKey] = useState(0);
 
   const schema = useMemo(() => createContactSchema(t.form.errors), [t.form.errors]);
 
@@ -66,34 +77,60 @@ export function Contact({ serviceRequest }: ContactProps) {
     return match ? match.title[lang] : t.form.otherService;
   };
 
-  const onSubmit = (values: ContactFormValues) => {
+  const onSubmit = async (values: ContactFormValues) => {
     // Honeypot: un bot lo completa; se descarta en silencio.
     if (values.website) return;
 
-    const subject = `${t.form.mailSubject} — ${serviceLabel(values.servicio)}`;
-    const body = [
-      `${t.form.mailName}: ${values.nombre}`,
-      `${t.form.mailEmail}: ${values.email}`,
-      values.empresa ? `${t.form.mailCompany}: ${values.empresa}` : null,
-      `${t.form.mailService}: ${serviceLabel(values.servicio)}`,
-      '',
-      `${t.form.mailMessage}:`,
-      values.mensaje,
-    ]
-      .filter((line): line is string => line !== null)
-      .join('\n');
+    if (siteKey && !token) {
+      setErrorCode('captcha');
+      setStatus('error');
+      return;
+    }
 
-    window.location.assign(
-      `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-        body,
-      )}`,
-    );
+    setStatus('submitting');
+    setErrorCode(null);
 
-    setSent(true);
-    reset(emptyValues);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...values, turnstileToken: token, locale: lang }),
+      });
+
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as {
+          code?: string;
+        } | null;
+        const code = data?.code;
+        setErrorCode(
+          code === 'captcha' ||
+            code === 'rate' ||
+            code === 'delivery' ||
+            code === 'invalid'
+            ? code
+            : 'delivery',
+        );
+        setStatus('error');
+        setToken('');
+        setResetKey((key) => key + 1);
+        return;
+      }
+
+      setStatus('success');
+      setErrorCode(null);
+      reset(emptyValues);
+      setToken('');
+      setResetKey((key) => key + 1);
+    } catch {
+      setStatus('error');
+      setErrorCode('network');
+      setToken('');
+      setResetKey((key) => key + 1);
+    }
   };
 
-  const options: ContactService[] = ['hvac', 'pci', 'gas', 'piping', 'otro'];
+  const options = serviceValues;
+  const errorMessage = errorCode ? t.form.status[errorCode] : t.form.status.delivery;
 
   return (
     <Section
@@ -109,8 +146,12 @@ export function Contact({ serviceRequest }: ContactProps) {
             className={styles.form}
             onSubmit={handleSubmit(onSubmit)}
             onChange={() => {
-              if (sent) setSent(false);
+              if (status === 'success' || status === 'error') {
+                setStatus('idle');
+                setErrorCode(null);
+              }
             }}
+            aria-busy={status === 'submitting'}
             noValidate
           >
             <div className={styles.row}>
@@ -223,21 +264,52 @@ export function Contact({ serviceRequest }: ContactProps) {
               </p>
             ) : null}
 
-            <Button type="submit" size="lg" block>
-              {t.form.submit}
+            {siteKey ? (
+              <Turnstile
+                siteKey={siteKey}
+                language={lang}
+                resetKey={resetKey}
+                onToken={setToken}
+              />
+            ) : null}
+
+            <Button type="submit" size="lg" block disabled={status === 'submitting'}>
+              {status === 'submitting' ? t.form.status.sending : t.form.submit}
             </Button>
 
-            {sent ? (
+            {status === 'success' ? (
               <div className={styles.success} role="status" aria-live="polite">
                 <CheckIcon />
                 <span>
-                  <strong>{t.form.successTitle}</strong>
-                  {t.form.successBody}
+                  <strong>{t.form.status.successTitle}</strong>
+                  {t.form.status.successBody}
                 </span>
               </div>
             ) : null}
 
-            <p className={styles.privacy}>{t.form.privacyNote}</p>
+            {status === 'error' ? (
+              <div className={styles.errorBox} role="alert">
+                <AlertIcon />
+                <span>
+                  <strong>{t.form.status.errorTitle}</strong>
+                  {errorMessage}{' '}
+                  <a href={mailto()}>
+                    {t.form.status.direct} {site.email}
+                  </a>
+                </span>
+              </div>
+            ) : null}
+
+            <p className={styles.privacy}>
+              {t.form.privacyNote}{' '}
+              <button
+                type="button"
+                className={styles.privacyLink}
+                onClick={onOpenPrivacy}
+              >
+                {t.form.privacyLink}
+              </button>
+            </p>
           </form>
         </div>
 

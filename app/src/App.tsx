@@ -9,16 +9,24 @@ import { Faq } from '@/components/sections/Faq';
 import { Hero } from '@/components/sections/Hero';
 import { Method } from '@/components/sections/Method';
 import { Services } from '@/components/sections/Services';
+import { PrivacyDialog } from '@/components/ui/PrivacyDialog';
 import type { ServiceId, ServiceRequest } from '@/content/services';
+import { useReveal } from '@/hooks/useReveal';
 import { useI18n } from '@/i18n/useI18n';
 import styles from './App.module.css';
 
 export default function App() {
   const { t } = useI18n();
   const [serviceRequest, setServiceRequest] = useState<ServiceRequest | null>(null);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+
+  useReveal();
 
   const requestService = (id: ServiceId) =>
     setServiceRequest((previous) => ({ id, nonce: (previous?.nonce ?? 0) + 1 }));
+
+  const openPrivacy = () => setPrivacyOpen(true);
+  const closePrivacy = () => setPrivacyOpen(false);
 
   return (
     <div className={styles.app}>
@@ -35,11 +43,12 @@ export default function App() {
         <Method />
         <About />
         <Faq />
-        <Contact serviceRequest={serviceRequest} />
+        <Contact serviceRequest={serviceRequest} onOpenPrivacy={openPrivacy} />
       </main>
 
-      <Footer />
+      <Footer onOpenPrivacy={openPrivacy} />
       <MobileCtaBar />
+      <PrivacyDialog open={privacyOpen} onClose={closePrivacy} />
     </div>
   );
 }
