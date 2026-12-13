@@ -1,5 +1,10 @@
 # Landing VGM — Engineering & Consulting
 
+> **Estado:** el sitio estático de la raíz es la versión **legacy**. La nueva landing
+> React (Vite + TypeScript + CSS Modules, sin Tailwind, sin WhatsApp) está en
+> [`app/`](./app) y sigue el plan de [`PLAYBOOK.md`](./PLAYBOOK.md).
+> Para ejecutarla: `cd app && npm install && npm run dev`.
+
 Landing estática (HTML + Tailwind + JS vanilla). Sin build step: se abre `index.html`
 y funciona. Ideal para GitHub Pages, Netlify, Vercel o cualquier hosting estático.
 
@@ -92,21 +97,22 @@ Es un sitio estático puro. Sube la carpeta tal cual.
 | i18n | Persistente, detección automática, `<html lang>` correcto, selects y footer traducidos |
 | SEO | Meta description, Open Graph, Twitter Card, JSON-LD pendiente, canonical, robots.txt, sitemap.xml |
 
-### Mejora opcional: compilar Tailwind
+### Nota: Tailwind en el sitio actual
 
-Para eliminar el JS de Tailwind en runtime (más rápido aún), con Node instalado:
-
-```bash
-npm i -D tailwindcss@3.4.16
-npx tailwindcss -i src/input.css -o styles-built.css --minify
-```
-
-y sustituir `<script src="https://cdn.tailwindcss.com/3.4.16">` + el bloque
-`tailwind.config` por `<link rel="stylesheet" href="styles-built.css">`.
-El sitio actual funciona sin este paso; es una optimización opcional.
+El sitio estático actual usa **Tailwind por CDN** solo como línea base. La migración a
+React definida en [`PLAYBOOK.md`](./PLAYBOOK.md) **no usará Tailwind**: se reemplaza por
+**CSS Modules + custom properties** (§6.6 del playbook). No es necesario optimizar el CDN
+de Tailwind en la versión estática si se va a migrar.
 
 ---
 
-## 6. Licencia / autoría
+## 6. Playbook técnico
+
+El estándar de diseño, arquitectura React, animación, formulario, SEO y calidad vive en
+[`PLAYBOOK.md`](./PLAYBOOK.md). Consúltalo antes de implementar cualquier sección nueva.
+
+---
+
+## 7. Licencia / autoría
 
 © 2026 VGM Engineering Consulting — Viktor Miquilena.
