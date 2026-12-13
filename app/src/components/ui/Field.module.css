@@ -1,0 +1,71 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-ink-800);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--color-ink-500);
+}
+
+.control {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-ink-300);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--color-ink-900);
+  font-size: var(--text-small);
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.control::placeholder {
+  color: var(--color-ink-400);
+}
+
+.control:hover {
+  border-color: var(--color-ink-400);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--color-brand-600);
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.16);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.control[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px rgb(239 68 68 / 0.16);
+}
+
+textarea.control {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+select.control {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+}
+
+.error {
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--color-danger);
+}

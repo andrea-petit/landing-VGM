@@ -1,0 +1,94 @@
+.footer {
+  background: var(--color-ink-950);
+  color: var(--color-ink-300);
+  padding-block: var(--space-16) var(--space-8);
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 26rem;
+}
+
+.tagline {
+  font-size: var(--text-small);
+  line-height: 1.7;
+  color: var(--color-ink-400);
+}
+
+.mailLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: #fff;
+  border-radius: var(--radius-sm);
+}
+
+.mailLink:hover {
+  color: var(--color-brand-200);
+}
+
+.mailLink svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--color-brand-400);
+}
+
+.colTitle {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-500);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--text-small);
+}
+
+.list a {
+  color: var(--color-ink-300);
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.list a:hover {
+  color: #fff;
+}
+
+.muted {
+  color: var(--color-ink-500);
+}
+
+.bottom {
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+  font-size: var(--text-micro);
+  color: var(--color-ink-500);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: var(--space-12);
+  }
+}

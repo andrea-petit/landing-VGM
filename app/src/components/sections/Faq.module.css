@@ -1,0 +1,22 @@
+.layout {
+  max-width: 52rem;
+}
+
+.more {
+  margin-top: var(--space-6);
+  font-size: var(--text-small);
+  color: var(--color-ink-600);
+}
+
+.more a {
+  margin-left: 0.25rem;
+  font-weight: 600;
+  color: var(--color-brand-700);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.more a:hover {
+  color: var(--color-brand-800);
+}

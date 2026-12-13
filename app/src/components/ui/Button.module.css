@@ -1,0 +1,115 @@
+.button {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-ink-900);
+  --btn-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-md);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  --btn-bg: var(--color-brand-600);
+  --btn-fg: #fff;
+  --btn-border: var(--color-brand-600);
+  box-shadow: var(--shadow-md);
+}
+
+.primary:hover {
+  --btn-bg: var(--color-brand-700);
+  --btn-border: var(--color-brand-700);
+}
+
+.secondary {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-ink-900);
+  --btn-border: var(--color-ink-300);
+}
+
+.secondary:hover {
+  --btn-border: var(--color-ink-900);
+  --btn-bg: var(--color-ink-50);
+}
+
+.ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-brand-700);
+  --btn-border: transparent;
+  padding-inline: var(--space-2);
+}
+
+.ghost:hover {
+  --btn-bg: var(--color-brand-50);
+}
+
+.onDark {
+  --btn-fg: #fff;
+}
+
+.onDark.secondary {
+  --btn-border: rgb(255 255 255 / 0.32);
+}
+
+.onDark.secondary:hover {
+  --btn-bg: rgb(255 255 255 / 0.1);
+  --btn-border: rgb(255 255 255 / 0.6);
+}
+
+.onDark.ghost {
+  --btn-fg: var(--color-brand-200);
+}
+
+.onDark.ghost:hover {
+  --btn-bg: rgb(255 255 255 / 0.08);
+}
+
+.lg {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  font-size: var(--text-body);
+  border-radius: var(--radius-lg);
+}
+
+.block {
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.icon svg {
+  width: 1.1em;
+  height: 1.1em;
+}

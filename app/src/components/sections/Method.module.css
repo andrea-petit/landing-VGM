@@ -1,0 +1,121 @@
+.steps {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+
+.step {
+  position: relative;
+  padding: 0 0 var(--space-8) 4.2rem;
+}
+
+.number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 2px solid var(--color-brand-600);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-brand-700);
+}
+
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.4rem;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--color-brand-600),
+    var(--color-brand-200) 70%,
+    var(--color-ink-200)
+  );
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.title {
+  font-size: 1.1rem;
+  padding-top: 0.35rem;
+}
+
+.description {
+  margin-top: 0.5rem;
+  color: var(--color-ink-600);
+  font-size: var(--text-small);
+  line-height: 1.7;
+}
+
+.deliverablesLabel {
+  margin-top: var(--space-3);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-500);
+}
+
+.deliverables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.deliverables li {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--color-ink-200);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink-50);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-ink-600);
+}
+
+@media (min-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-4);
+  }
+
+  .steps::before {
+    top: 1.4rem;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--color-brand-600),
+      var(--color-brand-200) 70%,
+      var(--color-ink-200)
+    );
+  }
+
+  .step {
+    padding: 3.9rem 0 0;
+  }
+
+  .number {
+    top: 0;
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .title {
+    padding-top: 0;
+  }
+}
