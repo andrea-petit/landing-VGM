@@ -1025,7 +1025,8 @@ explícitos, `loading="lazy"` salvo si aparece above-the-fold, y `srcset` con 1�
 
 - Confirmar datos (§24), alcance de servicios y credenciales.
 - Auditar la landing actual (contenido, SEO, rendimiento).
-- Confirmar dominio `.com` (`vgm-engineering.com`) y hosting.
+- Dominio `.com` decidido (`vgm-engineering.com`); compra y conexión pendientes.
+  Despliegue provisional en el dominio estable `*.vercel.app`.
 
 ### Fase 1 — Fundaciones (1 semana) — **completada**
 
@@ -1139,7 +1140,7 @@ Flujo recomendado:
 > **Descartado por confidencialidad:** casos de estudio con clientes, métricas de
 > proyectos y rangos de honorarios. No se publican.
 
-> **Resueltos:** dominio `.com` (`vgm-engineering.com`), correo `viktorgmc@gmail.com`,
+> **Resueltos:** dominio `.com` (`vgm-engineering.com`, compra pendiente), correo `viktorgmc@gmail.com`,
 > canal único por correo (sin WhatsApp), foto profesional en `img/`, inglés obligatorio,
 > estilos sin Tailwind, **formación académica** (UNEFM 2013–2018 y diplomado UNAB
 > 2022–2023) y **sin comuna base ni listado de comunas** (decisión del cliente: no se

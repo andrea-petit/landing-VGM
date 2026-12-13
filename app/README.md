@@ -26,13 +26,13 @@ npm run format     # Prettier
 Copia `.env.example` a `.env` y completa las claves. En local, sin claves, el API
 funciona en modo simulación (no envía correo) y Turnstile se omite.
 
-| Variable                  | Ámbito   | Uso                                              |
-| ------------------------- | -------- | ------------------------------------------------ |
-| `RESEND_API_KEY`          | servidor | Envío del correo con Resend                      |
-| `CONTACT_TO_EMAIL`        | servidor | Destinatario (por defecto `viktorgmc@gmail.com`) |
-| `CONTACT_FROM_EMAIL`      | servidor | Remitente verificado en Resend                   |
-| `TURNSTILE_SECRET_KEY`    | servidor | Verificación de Cloudflare Turnstile             |
-| `VITE_TURNSTILE_SITE_KEY` | cliente  | Widget de Turnstile en el formulario             |
+| Variable                  | Ámbito   | Uso                                                       |
+| ------------------------- | -------- | --------------------------------------------------------- |
+| `RESEND_API_KEY`          | servidor | Envío del correo con Resend                               |
+| `CONTACT_TO_EMAIL`        | servidor | Destinatario (por defecto `viktorgmc@gmail.com`)          |
+| `CONTACT_FROM_EMAIL`      | servidor | Remitente en Resend (`onboarding@resend.dev` sin dominio) |
+| `TURNSTILE_SECRET_KEY`    | servidor | Verificación de Cloudflare Turnstile                      |
+| `VITE_TURNSTILE_SITE_KEY` | cliente  | Widget de Turnstile en el formulario                      |
 
 En producción ambas claves de Turnstile y la de Resend son obligatorias: si faltan,
 el API falla cerrado (no envía y responde error).
@@ -99,7 +99,26 @@ src/
 
 El proyecto de Vercel debe usar **`app/` como Root Directory**. Vercel detecta Vite,
 construye `dist/` y publica `api/contact.ts` como función serverless. Configura las
-variables de entorno de la tabla anterior en el panel del proyecto.
+variables de entorno de la tabla anterior en el panel del proyecto (entorno
+Production; añádelas también a Preview si usas previews).
+
+### Etapa actual: dominio `*.vercel.app`
+
+Mientras no se compre `vgm-engineering.com`, el sitio vive en el dominio estable del
+proyecto (por ejemplo `landing-vgm.vercel.app`).
+
+- **Resend**: sin dominio verificado, deja `CONTACT_FROM_EMAIL` con
+  `onboarding@resend.dev`. Ese remitente solo puede enviar al correo dueño de la
+  cuenta, que es justamente el destinatario actual.
+- **Turnstile**: crea el widget en Cloudflare y agrega como hostnames
+  `tu-proyecto.vercel.app` y `localhost`. Las URLs de preview cambian y no pasarán la
+  validación; usa el dominio de producción.
+- **Formulario en producción**: sin `TURNSTILE_SECRET_KEY` el API responde `403`
+  (falla cerrado). Configura las dos claves de Turnstile antes de probarlo.
+- `VITE_TURNSTILE_SITE_KEY` se incrusta al compilar: tras cambiarla hay que
+  redesplegar.
+- `canonical`, `og:url` y `og:image` ya apuntan a `vgm-engineering.com`; se actualizan
+  al conectar el dominio final.
 
 > **Rate limit:** el límite es en memoria por instancia. Para tráfico alto, sustituir
 > por Upstash Redis o Vercel KV manteniendo la misma interfaz del handler.
