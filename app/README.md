@@ -1,8 +1,8 @@
 # VGM — Landing (React)
 
 Aplicación React + Vite + TypeScript de la landing de **VGM Engineering & Consulting**.
-Esta carpeta convive con el sitio estático actual (`../index.html`) hasta completar la
-migración descrita en [`../PLAYBOOK.md`](../PLAYBOOK.md).
+Es la única base del proyecto; el estándar de diseño y las decisiones técnicas están en
+[`../PLAYBOOK.md`](../PLAYBOOK.md).
 
 ## Requisitos
 
@@ -43,6 +43,9 @@ el API falla cerrado (no envía y responde error).
 api/
 └── contact.ts               # función serverless (Vercel): validación, rate limit,
                              # Turnstile y envío con Resend
+public/
+├── media/                   # foto profesional (WebP + JPG)
+└── …                        # favicon, iconos PWA, OG, robots.txt, sitemap.xml
 src/
 ├── main.tsx                 # entrypoint
 ├── App.tsx                  # composición + servicio preseleccionado + privacidad
@@ -71,7 +74,9 @@ src/
 └── lib/
     ├── localized.ts         # pick(lang, valor)
     ├── contactSchema.ts     # esquema zod compartido cliente/servidor
-    └── validation.ts        # re-export del esquema
+    ├── validation.ts        # re-export del esquema
+    ├── seo.ts               # canonical, hreflang, JSON-LD y metadatos por idioma
+    └── analytics.ts         # eventos de CTA (solo si hay analítica configurada)
 ```
 
 ## Convenciones

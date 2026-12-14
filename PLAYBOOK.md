@@ -5,9 +5,8 @@
 > protección contra incendios, redes de gas y piping. Mercado objetivo: **Santiago de Chile**.
 >
 > Stack objetivo: **React + Vite + TypeScript + CSS Modules** (sin Tailwind). Estado
-> actual: landing estática (`index.html` + `main.js` + `styles.css`) que sirve como
-> referencia de contenido y como línea base de diseño; este playbook define la migración
-> y el estándar de calidad.
+> actual: aplicación React en **`app/`**, única base del proyecto; este playbook define
+> su arquitectura y el estándar de calidad.
 
 ---
 
@@ -101,8 +100,9 @@ Notas:
   chileno: demuestra formación local y especialización en climatización sustentable.
 - El dato del LinkedIn dice "jun. de 2033"; se interpreta como **junio de 2023**
   (error de tipeo). Confirmar antes de publicar.
-- **Corregir el sitio actual:** `index.html` muestra "Ingeniero Mecánico · UPV", que no
-  corresponde a la formación real. Debe ser **UNEFM**.
+- **Corregido respecto del sitio anterior:** la base estática mostraba "Ingeniero
+  Mecánico · UPV", que no corresponde a la formación real. La versión React usa
+  **UNEFM**.
 - No hay sección de "Licencias y certificaciones" en el perfil: **no inventar**
   certificaciones adicionales. Si existen (p. ej. cursos de NFPA, ASHRAE, SEC), añadirlas
   a `src/content/credentials.ts` con nombre, entidad, año e ID público.
@@ -488,9 +488,8 @@ Direcciones a explorar (elegir una):
 
 ## 9. Estructura de archivos
 
-> **Implementación actual:** la app React vive en **`app/`** (raíz del proyecto Vite),
-> mientras la landing estática legacy sigue en la raíz del repositorio hasta el corte
-> final. El árbol siguiente describe `app/`.
+> **Implementación actual:** la app React vive en **`app/`** (raíz del proyecto Vite).
+> La base estática anterior se retiró del repositorio. El árbol siguiente describe `app/`.
 
 ```
 app/
@@ -928,9 +927,9 @@ La foto profesional ya existe en el proyecto y se reutiliza (no requiere sesión
 
 | Archivo | Uso |
 |---|---|
-| `img/vgm.webp` (400×400, 11 KB) | Avatar en "Sobre mí" y navbar (principal) |
-| `img/vgm-400.jpg` (400×400, 16 KB) | Fallback de `vgm.webp` |
-| `img/vgm.jpg` (2560×2560) | Recorte de alta resolución para OG/print (optimizar antes de publicar) |
+| `app/public/media/viktor.webp` (400×400, 11 KB) | Avatar en "Sobre mí" y navbar (principal) |
+| `app/public/media/viktor.jpg` (400×400, 16 KB) | Fallback de `viktor.webp` |
+| `app/public/og-image.jpg` (1200×630) | Imagen para Open Graph y Twitter Card |
 
 Reglas: `alt` descriptivo ("Viktor Miquilena, ingeniero mecánico"), `width`/`height`
 explícitos, `loading="lazy"` salvo si aparece above-the-fold, y `srcset` con 1×/2×.
@@ -1141,7 +1140,7 @@ Flujo recomendado:
 > proyectos y rangos de honorarios. No se publican.
 
 > **Resueltos:** dominio `.com` (`vgm-engineering.com`, compra pendiente), correo `viktorgmc@gmail.com`,
-> canal único por correo (sin WhatsApp), foto profesional en `img/`, inglés obligatorio,
+> canal único por correo (sin WhatsApp), foto profesional en `app/public/media/`, inglés obligatorio,
 > estilos sin Tailwind, **formación académica** (UNEFM 2013–2018 y diplomado UNAB
 > 2022–2023) y **sin comuna base ni listado de comunas** (decisión del cliente: no se
 > define ni se publica cobertura geográfica por comuna).
