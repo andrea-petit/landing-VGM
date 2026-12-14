@@ -361,6 +361,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       ok: false,
       code: 'server',
       detail: error instanceof Error ? `${error.name}: ${error.message}` : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+      bodyType: typeof (req as ApiRequest).body,
     });
   }
 }
