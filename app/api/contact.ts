@@ -1,16 +1,37 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import {
-  createContactSchema,
-  type ContactFormValues,
-  type ContactService,
-} from '../src/lib/contactSchema.ts';
+
+/**
+ * Función serverless autocontenida a propósito.
+ *
+ * En Vercel este archivo se transpila de forma aislada: la función no recibe
+ * `node_modules` ni los archivos compartidos de `src/`. Por eso no importa
+ * `zod` ni `../src/lib/contactSchema.ts` (eso provocaba un 500 al cargar).
+ * La validación replica las mismas reglas del esquema del cliente; si cambian
+ * en `src/lib/contactSchema.ts`, hay que reflejarlas aquí.
+ */
 
 type ApiRequest = IncomingMessage & { body?: unknown };
 type ApiResponse = ServerResponse;
 
+type ContactService = 'hvac' | 'pci' | 'gas' | 'piping' | 'otro';
+
+type ContactValues = {
+  nombre: string;
+  email: string;
+  empresa?: string;
+  servicio: ContactService;
+  mensaje: string;
+  consentimiento: boolean;
+  website?: string;
+};
+
+const serviceValues: readonly ContactService[] = ['hvac', 'pci', 'gas', 'piping', 'otro'];
+
 const RATE_LIMIT = 5;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const hits = new Map<string, number[]>();
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const serverMessages = {
   name: 'Nombre inválido',
@@ -107,6 +128,63 @@ async function readBody(req: ApiRequest): Promise<unknown> {
   });
 }
 
+function parseContact(input: unknown): {
+  data: ContactValues | null;
+  fields: Record<string, string>;
+} {
+  if (!input || typeof input !== 'object') {
+    return { data: null, fields: { _: 'invalid' } };
+  }
+
+  const raw = input as Record<string, unknown>;
+  const fields: Record<string, string> = {};
+
+  const nombre = typeof raw.nombre === 'string' ? raw.nombre.trim() : '';
+  if (nombre.length < 2 || nombre.length > 80) fields.nombre = serverMessages.name;
+
+  const email = typeof raw.email === 'string' ? raw.email.trim() : '';
+  if (!email || email.length > 160 || !EMAIL_RE.test(email)) {
+    fields.email = serverMessages.email;
+  }
+
+  let empresa: string | undefined;
+  if (raw.empresa !== undefined && raw.empresa !== null) {
+    if (typeof raw.empresa !== 'string') {
+      fields.empresa = serverMessages.company;
+    } else {
+      empresa = raw.empresa.trim();
+      if (empresa.length > 100) fields.empresa = serverMessages.company;
+    }
+  }
+
+  const servicio = typeof raw.servicio === 'string' ? raw.servicio : '';
+  if (!serviceValues.includes(servicio as ContactService)) {
+    fields.servicio = serverMessages.service;
+  }
+
+  const mensaje = typeof raw.mensaje === 'string' ? raw.mensaje.trim() : '';
+  if (mensaje.length < 20 || mensaje.length > 1200) {
+    fields.mensaje = serverMessages.message;
+  }
+
+  if (raw.consentimiento !== true) fields.consentimiento = serverMessages.consent;
+
+  if (Object.keys(fields).length > 0) return { data: null, fields };
+
+  return {
+    data: {
+      nombre,
+      email,
+      empresa,
+      servicio: servicio as ContactService,
+      mensaje,
+      consentimiento: true,
+      website: typeof raw.website === 'string' ? raw.website : undefined,
+    },
+    fields,
+  };
+}
+
 async function verifyTurnstile(token: string, ip: string) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
 
@@ -146,11 +224,11 @@ function escapeHtml(value: string) {
     .replaceAll("'", '&#39;');
 }
 
-async function sendEmail(values: ContactFormValues, locale: string) {
+async function sendEmail(values: ContactValues, locale: string) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL ?? 'viktorgmc@gmail.com';
   const from = process.env.CONTACT_FROM_EMAIL ?? 'VGM Web <onboarding@resend.dev>';
-  const service = serviceNames[values.servicio as ContactService] ?? values.servicio;
+  const service = serviceNames[values.servicio] ?? values.servicio;
   const subject = `Nueva solicitud web — ${service} — ${values.nombre}`;
 
   if (!apiKey) {
@@ -244,14 +322,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return;
     }
 
-    const parsed = createContactSchema(serverMessages).safeParse(body);
-    if (!parsed.success) {
-      const fields: Record<string, string> = {};
-      for (const issue of parsed.error.issues) {
-        const key = issue.path[0];
-        if (typeof key === 'string') fields[key] = issue.message;
-      }
-      sendJson(res, 400, { ok: false, code: 'invalid', fields });
+    const parsed = parseContact(body);
+    if (!parsed.data) {
+      sendJson(res, 400, { ok: false, code: 'invalid', fields: parsed.fields });
       return;
     }
 
