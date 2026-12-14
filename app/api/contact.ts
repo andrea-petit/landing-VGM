@@ -357,6 +357,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     sendJson(res, 200, { ok: true });
   } catch (error) {
     console.error('[contact] Error inesperado', error);
-    sendJson(res, 500, { ok: false, code: 'server' });
+    sendJson(res, 500, {
+      ok: false,
+      code: 'server',
+      detail: error instanceof Error ? `${error.name}: ${error.message}` : String(error),
+    });
   }
 }
