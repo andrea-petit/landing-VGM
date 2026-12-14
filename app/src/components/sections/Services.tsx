@@ -34,7 +34,7 @@ export function Services({ onQuote }: ServicesProps) {
       title={t.sections.services.title}
       description={t.sections.services.description}
     >
-      <ul className={styles.grid}>
+      <ul className={styles.grid} data-stagger>
         {services.map((service, index) => {
           const Icon = icons[service.icon];
           const scope = pick(lang, service.scope);

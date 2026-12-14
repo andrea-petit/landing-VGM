@@ -44,7 +44,7 @@ export function About() {
           ))}
 
           <h3 className={styles.subtitle}>{t.about.credentialsTitle}</h3>
-          <ul className={styles.credentials}>
+          <ul className={styles.credentials} data-stagger>
             {credentials.map((credential) => (
               <li key={credential.id} className={styles.credential}>
                 <span className={styles.credIcon}>
@@ -62,7 +62,7 @@ export function About() {
           </ul>
 
           <h3 className={styles.subtitle}>{t.about.languagesTitle}</h3>
-          <ul className={styles.languages}>
+          <ul className={styles.languages} data-stagger>
             {t.about.languages.map((language) => (
               <li key={language}>{language}</li>
             ))}

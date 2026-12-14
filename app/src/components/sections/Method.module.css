@@ -24,6 +24,16 @@
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--color-brand-700);
+  transition:
+    transform var(--dur-base) var(--ease-out-expo),
+    box-shadow var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard);
+}
+
+.step:hover .number {
+  transform: scale(1.06);
+  border-color: var(--color-brand-700);
+  box-shadow: 0 0 0 5px rgb(37 99 235 / 0.1);
 }
 
 .steps::before {
@@ -39,6 +49,17 @@
     var(--color-brand-200) 70%,
     var(--color-ink-200)
   );
+  transform-origin: top center;
+}
+
+/* La línea del proceso se dibuja al entrar la sección. */
+:global(.js) [data-reveal] .steps::before {
+  transform: scaleY(0);
+  transition: transform 1.1s var(--ease-out-expo) 0.15s;
+}
+
+:global(.js) [data-reveal][data-visible='true'] .steps::before {
+  transform: scaleY(1);
 }
 
 .step:last-child {
@@ -103,6 +124,15 @@
     );
   }
 
+  :global(.js) [data-reveal] .steps::before {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  :global(.js) [data-reveal][data-visible='true'] .steps::before {
+    transform: scaleX(1);
+  }
+
   .step {
     padding: 3.9rem 0 0;
   }
@@ -117,5 +147,21 @@
 
   .title {
     padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js) [data-reveal] .steps::before,
+  :global(.js) [data-reveal][data-visible='true'] .steps::before {
+    transform: none;
+    transition: none;
+  }
+
+  .number {
+    transition: none;
+  }
+
+  .step:hover .number {
+    transform: none;
   }
 }

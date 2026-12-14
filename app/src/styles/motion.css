@@ -21,8 +21,73 @@
   will-change: auto;
 }
 
+/* Escalonado de listas y rejillas dentro de una sección ya revelada. */
+.js [data-reveal] [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out-expo),
+    transform var(--dur-slow) var(--ease-out-expo);
+  transition-delay: calc(var(--stagger-index, 0) * 70ms);
+}
+
+.js [data-reveal][data-visible='true'] [data-stagger] > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Retardo según la posición en la lista (hasta 12 elementos). */
+.js [data-reveal] [data-stagger] > *:nth-child(1) {
+  --stagger-index: 0;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(2) {
+  --stagger-index: 1;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(3) {
+  --stagger-index: 2;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(4) {
+  --stagger-index: 3;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(5) {
+  --stagger-index: 4;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(6) {
+  --stagger-index: 5;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(7) {
+  --stagger-index: 6;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(8) {
+  --stagger-index: 7;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(9) {
+  --stagger-index: 8;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(10) {
+  --stagger-index: 9;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(11) {
+  --stagger-index: 10;
+}
+
+.js [data-reveal] [data-stagger] > *:nth-child(12) {
+  --stagger-index: 11;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
+  .js [data-reveal],
+  .js [data-reveal] [data-stagger] > * {
     opacity: 1;
     transform: none;
     transition: none;

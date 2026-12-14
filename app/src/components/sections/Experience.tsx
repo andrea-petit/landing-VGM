@@ -1,5 +1,4 @@
 import { Section } from '@/components/ui/Section';
-import { LockIcon } from '@/components/ui/icons';
 import { experience } from '@/content/experience';
 import { useI18n } from '@/i18n/useI18n';
 import { pick } from '@/lib/localized';
@@ -16,12 +15,7 @@ export function Experience() {
       title={t.sections.experience.title}
       description={t.sections.experience.description}
     >
-      <p className={styles.note}>
-        <LockIcon />
-        <span>{t.experience.confidential}</span>
-      </p>
-
-      <ul className={styles.grid}>
+      <ul className={styles.grid} data-stagger>
         {experience.map((item, index) => (
           <li key={item.id} className={styles.card}>
             <div className={styles.head}>

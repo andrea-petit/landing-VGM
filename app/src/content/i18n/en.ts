@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: 'VGM Engineering & Consulting | Mechanical engineering in Santiago',
     description:
-      'Mechanical engineering in Santiago, Chile: HVAC, gas networks, piping and fire protection systems.',
+      'Mechanical engineering in Santiago, Chile: HVAC, gas networks, piping and fire protection systems. Design, calculation and supervision.',
   },
   lang: {
     label: 'Language',
@@ -56,7 +56,7 @@ export const en: Dictionary = {
       eyebrow: 'Experience',
       title: 'Project types and scope',
       description:
-        'Work is scoped by specialty. For client confidentiality, no names, addresses or drawings are published.',
+        'Typical scopes by specialty, with the standards that apply in each case.',
     },
     method: {
       eyebrow: 'Method',
@@ -86,8 +86,6 @@ export const en: Dictionary = {
     quote: 'Quote this service',
   },
   experience: {
-    confidential:
-      'For confidentiality, no client names, addresses, drawings or project metrics are published.',
     scope: 'Scope',
     standards: 'Standards',
   },

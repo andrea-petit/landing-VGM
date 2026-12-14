@@ -1,32 +1,11 @@
-.note {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  max-width: 52rem;
-  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
-  padding: 0.9rem 1.1rem;
-  border: 1px solid rgb(96 165 250 / 0.28);
-  border-radius: var(--radius-md);
-  background: rgb(37 99 235 / 0.1);
-  color: var(--color-brand-200);
-  font-size: var(--text-small);
-  line-height: 1.6;
-}
-
-.note svg {
-  flex: none;
-  width: 1.05rem;
-  height: 1.05rem;
-  margin-top: 0.2rem;
-  color: var(--color-brand-300);
-}
-
 .grid {
   display: grid;
   gap: var(--space-4);
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -40,10 +19,25 @@
     transform var(--dur-base) var(--ease-out-expo);
 }
 
+.card::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-brand-500), var(--color-accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
 .card:hover {
   transform: translateY(-3px);
   border-color: rgb(96 165 250 / 0.4);
   background: rgb(255 255 255 / 0.06);
+}
+
+.card:hover::after {
+  transform: scaleX(1);
 }
 
 .head {
@@ -58,6 +52,11 @@
   font-size: var(--text-micro);
   letter-spacing: 0.1em;
   color: var(--color-ink-500);
+  transition: color var(--dur-base) var(--ease-standard);
+}
+
+.card:hover .index {
+  color: var(--color-brand-300);
 }
 
 .tag {
@@ -130,5 +129,21 @@
 @media (min-width: 1120px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::after,
+  .index {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .card:hover::after {
+    transform: none;
   }
 }

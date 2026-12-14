@@ -66,15 +66,29 @@ function HeroDiagram() {
       </g>
 
       {/* Nodes / diffusers */}
-      <g fill="#020617" stroke="#22d3ee" strokeWidth="2.5">
+      <g className={styles.node} fill="#020617" stroke="#22d3ee" strokeWidth="2.5">
         <circle cx="444" cy="176" r="8" />
-        <circle cx="352" cy="150" r="7" />
-        <circle cx="210" cy="320" r="7" />
+        <circle cx="444" cy="176" r="2.6" fill="#67e8f9" stroke="none" />
       </g>
-      <g fill="#67e8f9">
-        <circle cx="444" cy="176" r="2.6" />
-        <circle cx="352" cy="150" r="2.2" />
-        <circle cx="210" cy="320" r="2.2" />
+      <g
+        className={styles.node}
+        style={{ animationDelay: '0.7s' }}
+        fill="#020617"
+        stroke="#22d3ee"
+        strokeWidth="2.5"
+      >
+        <circle cx="352" cy="150" r="7" />
+        <circle cx="352" cy="150" r="2.2" fill="#67e8f9" stroke="none" />
+      </g>
+      <g
+        className={styles.node}
+        style={{ animationDelay: '1.4s' }}
+        fill="#020617"
+        stroke="#22d3ee"
+        strokeWidth="2.5"
+      >
+        <circle cx="210" cy="320" r="7" />
+        <circle cx="210" cy="320" r="2.2" fill="#67e8f9" stroke="none" />
       </g>
 
       {/* Labels */}

@@ -13,7 +13,7 @@ export function Accordion({ items }: { items: AccordionEntry[] }) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-stagger>
       {items.map((item) => {
         const open = openId === item.id;
         const triggerId = `${baseId}-trigger-${item.id}`;

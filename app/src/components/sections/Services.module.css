@@ -4,6 +4,8 @@
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -17,10 +19,25 @@
     box-shadow var(--dur-base) var(--ease-standard);
 }
 
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-brand-600), var(--color-accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
 .card:hover {
   transform: translateY(-4px);
   border-color: var(--color-brand-300);
   box-shadow: 0 24px 48px -32px rgb(37 99 235 / 0.55);
+}
+
+.card:hover::before {
+  transform: scaleX(1);
 }
 
 .top {
@@ -39,6 +56,14 @@
   border-radius: var(--radius-md);
   background: var(--color-brand-50);
   color: var(--color-brand-600);
+  transition:
+    transform var(--dur-base) var(--ease-out-expo),
+    background-color var(--dur-base) var(--ease-standard);
+}
+
+.card:hover .icon {
+  transform: translateY(-2px) rotate(-4deg);
+  background: var(--color-brand-100);
 }
 
 .icon svg {
@@ -51,6 +76,11 @@
   font-size: var(--text-micro);
   letter-spacing: 0.08em;
   color: var(--color-ink-300);
+  transition: color var(--dur-base) var(--ease-standard);
+}
+
+.card:hover .index {
+  color: var(--color-brand-400);
 }
 
 .title {
@@ -147,5 +177,31 @@
   .grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before,
+  .icon,
+  .index,
+  .cta svg {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .card:hover::before {
+    transform: none;
+  }
+
+  .card:hover .icon {
+    transform: none;
+  }
+
+  .cta:hover svg {
+    transform: none;
   }
 }

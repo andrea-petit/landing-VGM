@@ -80,8 +80,8 @@ export const faq: FaqItem[] = [
       en: 'How do you handle confidentiality?',
     },
     answer: {
-      es: 'Con acuerdos de confidencialidad cuando corresponde. No se publican nombres de clientes, planos ni datos de proyectos.',
-      en: 'With confidentiality agreements where required. Client names, drawings and project data are never published.',
+      es: 'Firmo acuerdos de confidencialidad (NDA) cuando el proyecto lo requiere y puedo compartir referencias o alcances similares en una conversación.',
+      en: 'I sign non-disclosure agreements (NDA) when a project requires it, and I can share references or comparable scopes in a conversation.',
     },
   },
 ];

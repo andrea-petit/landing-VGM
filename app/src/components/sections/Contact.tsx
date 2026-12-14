@@ -316,7 +316,7 @@ export function Contact({ serviceRequest, onOpenPrivacy }: ContactProps) {
         <aside className={styles.aside}>
           <p className={styles.asideTitle}>{t.contact.asideTitle}</p>
 
-          <div className={styles.list}>
+          <div className={styles.list} data-stagger>
             <div className={styles.item}>
               <span className={styles.itemIcon}>
                 <MailIcon />

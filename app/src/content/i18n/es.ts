@@ -2,7 +2,7 @@ export const es = {
   meta: {
     title: 'VGM Engineering & Consulting | Ingeniería mecánica en Santiago',
     description:
-      'Ingeniería mecánica en Santiago de Chile: climatización HVAC, redes de gas, piping y protección contra incendios.',
+      'Ingeniería mecánica en Santiago de Chile: climatización HVAC, redes de gas, piping y protección contra incendios. Diseño, cálculo y supervisión.',
   },
   lang: {
     label: 'Idioma',
@@ -31,7 +31,7 @@ export const es = {
   },
   hero: {
     eyebrow: 'Ingeniería mecánica · Santiago de Chile',
-    title: 'Climatización, gas e incendios',
+    title: 'Climatización, gas y sistemas contra incendios',
     titleAccent: 'diseñados para funcionar.',
     subtitle:
       'Más de 7 años de experiencia en proyectos HVAC, redes de gas, piping y protección contra incendios. Formación en UNEFM y diplomado en climatización sustentable (UNAB).',
@@ -55,7 +55,7 @@ export const es = {
       eyebrow: 'Experiencia',
       title: 'Tipos de proyecto y alcances',
       description:
-        'Trabajo por alcance y especialidad. Por confidencialidad de los clientes, no se publican nombres, direcciones ni planos de proyectos.',
+        'Alcances típicos por especialidad, con las normas que aplican en cada caso.',
     },
     method: {
       eyebrow: 'Metodología',
@@ -86,8 +86,6 @@ export const es = {
     quote: 'Cotizar este servicio',
   },
   experience: {
-    confidential:
-      'Por confidencialidad no se publican nombres de clientes, direcciones, planos ni métricas de proyectos.',
     scope: 'Alcance',
     standards: 'Normas',
   },

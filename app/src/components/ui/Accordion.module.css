@@ -100,12 +100,24 @@
   color: var(--color-ink-600);
   font-size: var(--text-small);
   line-height: 1.7;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.3s var(--ease-standard),
+    transform 0.3s var(--ease-out-expo);
+}
+
+.open .panelInner p {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .panel,
   .sign,
-  .sign::after {
+  .sign::after,
+  .panelInner p {
     transition: none;
   }
 }

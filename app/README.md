@@ -86,8 +86,9 @@ src/
 
 - [x] Fase 1: scaffold, tokens, componentes base, header/footer, hero y selector de idioma.
 - [x] Fase 2: contenido bilingüe real, todas las secciones y formulario validado.
-- [x] Fase 3: entrada del hero, revelados con IntersectionObserver, flotación sutil del
-      diagrama, subrayado animado del menú y respeto por `prefers-reduced-motion`.
+- [x] Fase 3: entrada del hero, revelados con IntersectionObserver, escalonado de
+      tarjetas, línea de metodología que se dibuja, nodos del diagrama, barrido sutil,
+      microinteracciones y respeto por `prefers-reduced-motion`.
 - [x] Fase 4: `POST /api/contact` con zod, honeypot, rate limit, Turnstile y Resend.
 - [x] Estados del formulario: enviando, éxito y errores diferenciados (captcha, límite,
       entrega, red, validación) con salida directa por correo.

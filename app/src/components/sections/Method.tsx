@@ -14,7 +14,7 @@ export function Method() {
       title={t.sections.method.title}
       description={t.sections.method.description}
     >
-      <ol className={styles.steps}>
+      <ol className={styles.steps} data-stagger>
         {methodSteps.map((step, index) => (
           <li key={step.id} className={styles.step}>
             <span className={styles.number} aria-hidden="true">
