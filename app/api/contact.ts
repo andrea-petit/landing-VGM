@@ -88,15 +88,23 @@ function isRateLimited(ip: string) {
 }
 
 async function readBody(req: ApiRequest): Promise<unknown> {
-  if (req.body !== undefined) {
-    if (typeof req.body === 'string') {
+  let preParsed: unknown;
+  try {
+    preParsed = req.body;
+  } catch {
+    // El runtime puede lanzar al parsear un cuerpo que no es JSON válido.
+    return null;
+  }
+
+  if (preParsed !== undefined) {
+    if (typeof preParsed === 'string') {
       try {
-        return JSON.parse(req.body);
+        return JSON.parse(preParsed);
       } catch {
         return null;
       }
     }
-    return req.body;
+    return preParsed;
   }
 
   return new Promise((resolve) => {
@@ -357,12 +365,6 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     sendJson(res, 200, { ok: true });
   } catch (error) {
     console.error('[contact] Error inesperado', error);
-    sendJson(res, 500, {
-      ok: false,
-      code: 'server',
-      detail: error instanceof Error ? `${error.name}: ${error.message}` : String(error),
-      stack: error instanceof Error ? error.stack : undefined,
-      bodyType: typeof (req as ApiRequest).body,
-    });
+    sendJson(res, 500, { ok: false, code: 'server' });
   }
 }
