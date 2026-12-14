@@ -39,10 +39,8 @@ export const en: Dictionary = {
       'Over 7 years of experience in HVAC, gas networks, piping and fire protection projects. Degree from UNEFM and a diploma in sustainable building HVAC (UNAB).',
     primary: 'Request a quote',
     secondary: 'Explore services',
-    visualCaption: 'Flow diagram: HVAC, gas and fire protection.',
     trust: [
       '7+ years of experience',
-      'UNEFM degree + UNAB diploma',
       'Design, calculation and supervision',
     ],
   },

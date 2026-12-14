@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/Button';
 import { CheckIcon } from '@/components/ui/icons';
 import { useI18n } from '@/i18n/useI18n';
+import { track } from '@/lib/analytics';
 import styles from './Hero.module.css';
 
 function HeroDiagram() {
@@ -133,10 +134,22 @@ export function Hero() {
             <p className={styles.subtitle}>{t.hero.subtitle}</p>
 
             <div className={styles.actions}>
-              <Button as="a" href="#contacto" size="lg">
+              <Button
+                as="a"
+                href="#contacto"
+                size="lg"
+                onClick={() => track('hero_cta_click', { action: 'quote' })}
+              >
                 {t.hero.primary}
               </Button>
-              <Button as="a" href="#servicios" variant="secondary" size="lg" onDark>
+              <Button
+                as="a"
+                href="#servicios"
+                variant="secondary"
+                size="lg"
+                onDark
+                onClick={() => track('hero_cta_click', { action: 'services' })}
+              >
                 {t.hero.secondary}
               </Button>
             </div>
@@ -155,7 +168,6 @@ export function Hero() {
             <div className={styles.visualCard}>
               <HeroDiagram />
             </div>
-            <p className={styles.visualCaption}>{t.hero.visualCaption}</p>
           </div>
         </div>
       </div>

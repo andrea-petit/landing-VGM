@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/icons';
 import { services, type ServiceIcon, type ServiceId } from '@/content/services';
 import { useI18n } from '@/i18n/useI18n';
+import { track } from '@/lib/analytics';
 import { pick } from '@/lib/localized';
 import styles from './Services.module.css';
 
@@ -73,7 +74,10 @@ export function Services({ onQuote }: ServicesProps) {
                 <a
                   href="#contacto"
                   className={styles.cta}
-                  onClick={() => onQuote(service.id)}
+                  onClick={() => {
+                    track('service_card_open', { service: service.id });
+                    onQuote(service.id);
+                  }}
                 >
                   {t.services.quote}
                   <ArrowRightIcon />

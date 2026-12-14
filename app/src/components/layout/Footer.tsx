@@ -4,6 +4,7 @@ import { MailIcon } from '@/components/ui/icons';
 import { navigation } from '@/content/navigation';
 import { mailto, site } from '@/content/site';
 import { useI18n } from '@/i18n/useI18n';
+import { track } from '@/lib/analytics';
 import styles from './Footer.module.css';
 
 type FooterProps = {
@@ -21,7 +22,11 @@ export function Footer({ onOpenPrivacy }: FooterProps) {
           <div className={styles.brandCol}>
             <Logo onDark />
             <p className={styles.tagline}>{t.footer.tagline}</p>
-            <a className={styles.mailLink} href={mailto()}>
+            <a
+              className={styles.mailLink}
+              href={mailto()}
+              onClick={() => track('email_click', { placement: 'footer' })}
+            >
               <MailIcon />
               {site.email}
             </a>
@@ -42,7 +47,12 @@ export function Footer({ onOpenPrivacy }: FooterProps) {
             <h2 className={styles.colTitle}>{t.footer.contactTitle}</h2>
             <ul className={styles.list}>
               <li>
-                <a href={mailto()}>{site.email}</a>
+                <a
+                  href={mailto()}
+                  onClick={() => track('email_click', { placement: 'footer_contact' })}
+                >
+                  {site.email}
+                </a>
               </li>
               <li>
                 <a href={site.linkedin} target="_blank" rel="noopener noreferrer">

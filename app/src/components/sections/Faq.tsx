@@ -2,6 +2,7 @@ import { Accordion } from '@/components/ui/Accordion';
 import { Section } from '@/components/ui/Section';
 import { faq } from '@/content/faq';
 import { useI18n } from '@/i18n/useI18n';
+import { track } from '@/lib/analytics';
 import { pick } from '@/lib/localized';
 import styles from './Faq.module.css';
 
@@ -22,7 +23,10 @@ export function Faq() {
       description={t.sections.faq.description}
     >
       <div className={styles.layout}>
-        <Accordion items={items} />
+        <Accordion
+          items={items}
+          onOpen={(id) => track('faq_open', { question: id })}
+        />
         <p className={styles.more}>
           {t.faq.more}
           <a href="#contacto">{t.faq.moreCta}</a>

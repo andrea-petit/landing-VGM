@@ -8,7 +8,13 @@ export type AccordionEntry = {
   answer: string;
 };
 
-export function Accordion({ items }: { items: AccordionEntry[] }) {
+export function Accordion({
+  items,
+  onOpen,
+}: {
+  items: AccordionEntry[];
+  onOpen?: (id: string) => void;
+}) {
   const baseId = useId();
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
@@ -28,7 +34,10 @@ export function Accordion({ items }: { items: AccordionEntry[] }) {
                 className={styles.trigger}
                 aria-expanded={open}
                 aria-controls={panelId}
-                onClick={() => setOpenId(open ? null : item.id)}
+                onClick={() => {
+                  setOpenId(open ? null : item.id);
+                  if (!open) onOpen?.(item.id);
+                }}
               >
                 <span>{item.question}</span>
                 <span className={styles.sign} aria-hidden="true" />

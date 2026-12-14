@@ -22,7 +22,6 @@ export const credentials: Credential[] = [
       en: 'Universidad Nacional Experimental Francisco de Miranda (UNEFM)',
     },
     period: '2013 – 2018',
-    note: { es: 'Nota 15,29', en: 'Grade 15.29' },
   },
   {
     id: 'unab',

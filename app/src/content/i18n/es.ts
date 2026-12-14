@@ -37,10 +37,8 @@ export const es = {
       'Más de 7 años de experiencia en proyectos HVAC, redes de gas, piping y protección contra incendios. Formación en UNEFM y diplomado en climatización sustentable (UNAB).',
     primary: 'Solicitar cotización',
     secondary: 'Conocer los servicios',
-    visualCaption: 'Esquema de flujo: climatización, gas y protección contra incendios.',
     trust: [
       'Más de 7 años de experiencia',
-      'Formación UNEFM + diplomado UNAB',
       'Diseño, cálculo y supervisión',
     ],
   },

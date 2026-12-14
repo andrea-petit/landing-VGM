@@ -10,6 +10,7 @@ import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
 import { useI18n } from '@/i18n/useI18n';
+import { track } from '@/lib/analytics';
 import styles from './Header.module.css';
 
 export function Header() {
@@ -86,6 +87,7 @@ export function Header() {
               href="#contacto"
               className={styles.headerCta}
               iconRight={<ArrowRightIcon />}
+              onClick={() => track('header_cta_click', { placement: 'header' })}
             >
               {t.cta.quote}
             </Button>
@@ -144,7 +146,16 @@ export function Header() {
             </nav>
 
             <div className={styles.panelFooter}>
-              <Button as="a" href="#contacto" variant="primary" block onClick={close}>
+              <Button
+                as="a"
+                href="#contacto"
+                variant="primary"
+                block
+                onClick={() => {
+                  track('header_cta_click', { placement: 'mobile_menu' });
+                  close();
+                }}
+              >
                 {t.cta.quote}
               </Button>
 

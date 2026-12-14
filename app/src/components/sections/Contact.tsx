@@ -1,5 +1,5 @@
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
@@ -17,6 +17,7 @@ import {
 import { services, type ServiceRequest } from '@/content/services';
 import { mailto, site } from '@/content/site';
 import { useI18n } from '@/i18n/useI18n';
+import { track } from '@/lib/analytics';
 import {
   createContactSchema,
   serviceValues,
@@ -50,6 +51,7 @@ export function Contact({ serviceRequest, onOpenPrivacy }: ContactProps) {
   const [errorCode, setErrorCode] = useState<ErrorCode | null>(null);
   const [token, setToken] = useState('');
   const [resetKey, setResetKey] = useState(0);
+  const started = useRef(false);
 
   const schema = useMemo(() => createContactSchema(t.form.errors), [t.form.errors]);
 
@@ -81,7 +83,10 @@ export function Contact({ serviceRequest, onOpenPrivacy }: ContactProps) {
     // Honeypot: un bot lo completa; se descarta en silencio.
     if (values.website) return;
 
+    track('form_submit', { service: values.servicio });
+
     if (siteKey && !token) {
+      track('form_error', { code: 'captcha' });
       setErrorCode('captcha');
       setStatus('error');
       return;
@@ -102,26 +107,29 @@ export function Contact({ serviceRequest, onOpenPrivacy }: ContactProps) {
           code?: string;
         } | null;
         const code = data?.code;
-        setErrorCode(
+        const resolvedCode =
           code === 'captcha' ||
-            code === 'rate' ||
-            code === 'delivery' ||
-            code === 'invalid'
+          code === 'rate' ||
+          code === 'delivery' ||
+          code === 'invalid'
             ? code
-            : 'delivery',
-        );
+            : 'delivery';
+        track('form_error', { code: resolvedCode });
+        setErrorCode(resolvedCode);
         setStatus('error');
         setToken('');
         setResetKey((key) => key + 1);
         return;
       }
 
+      track('form_success');
       setStatus('success');
       setErrorCode(null);
       reset(emptyValues);
       setToken('');
       setResetKey((key) => key + 1);
     } catch {
+      track('form_error', { code: 'network' });
       setStatus('error');
       setErrorCode('network');
       setToken('');
@@ -146,6 +154,10 @@ export function Contact({ serviceRequest, onOpenPrivacy }: ContactProps) {
             className={styles.form}
             onSubmit={handleSubmit(onSubmit)}
             onChange={() => {
+              if (!started.current) {
+                started.current = true;
+                track('form_start');
+              }
               if (status === 'success' || status === 'error') {
                 setStatus('idle');
                 setErrorCode(null);
@@ -293,7 +305,10 @@ export function Contact({ serviceRequest, onOpenPrivacy }: ContactProps) {
                 <span>
                   <strong>{t.form.status.errorTitle}</strong>
                   {errorMessage}{' '}
-                  <a href={mailto()}>
+                  <a
+                    href={mailto()}
+                    onClick={() => track('email_click', { placement: 'form_error' })}
+                  >
                     {t.form.status.direct} {site.email}
                   </a>
                 </span>
@@ -324,7 +339,12 @@ export function Contact({ serviceRequest, onOpenPrivacy }: ContactProps) {
               <div>
                 <p className={styles.itemLabel}>{t.contact.emailLabel}</p>
                 <p className={styles.itemValue}>
-                  <a href={mailto()}>{site.email}</a>
+                  <a
+                    href={mailto()}
+                    onClick={() => track('email_click', { placement: 'contact_aside' })}
+                  >
+                    {site.email}
+                  </a>
                 </p>
               </div>
             </div>
